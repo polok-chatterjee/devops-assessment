@@ -1,0 +1,17 @@
+flowchart LR
+  Dev[Developer] -->|short-lived branch| Git[(GitHub repo)]
+  Git -->|open PR| PR[Pull request + review]
+  PR --> CI[GitHub Actions CI]
+  CI --> L[flake8 lint]
+  L --> T[pytest unit + integration<br/>coverage gate 85%]
+  T --> S[pip-audit + Trivy scan]
+  S --> B[Docker build]
+  B --> R[(ECR registry<br/>immutable tags)]
+  PR -->|approved, checks green| M[Merge to main]
+  M -->|tag vX.Y.Z| D[Deploy: ECS rolling update<br/>circuit breaker]
+  R --> D
+  D --> Mon[Prometheus / Grafana / CloudWatch]
+  Mon -->|alarm or failed health check| RB[Automatic rollback<br/>to last stable task definition]
+  RB --> D
+  classDef inactive stroke-dasharray: 5 5
+  class R,D,Mon,RB inactive
