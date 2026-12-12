@@ -1,0 +1,20 @@
+groups:
+  - name: taskflow-slo
+    rules:
+      - record: job:http_error_ratio:rate5m
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))
+      - alert: HighErrorBudgetBurn
+        expr: job:http_error_ratio:rate5m > 0.014   # 14.4x burn of a 99.9% SLO is 1.44%; 1.4% used as proposed threshold
+        for: 5m
+        labels: {severity: page}
+        annotations: {summary: "5xx ratio burning error budget fast"}
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))) > 0.5
+        for: 10m
+        labels: {severity: ticket}
+        annotations: {summary: "p95 latency above 500 ms SLO"}
+      - alert: TargetDown
+        expr: up{job="taskflow"} == 0
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "taskflow scrape target down"}
