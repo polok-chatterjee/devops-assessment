@@ -7,6 +7,7 @@ services:
         APP_VERSION: local
     ports: ["8000:8000"]
     read_only: true
+    tmpfs: ["/tmp"]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
   prometheus:

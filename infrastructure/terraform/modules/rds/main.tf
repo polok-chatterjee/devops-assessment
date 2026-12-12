@@ -37,5 +37,5 @@ resource "aws_db_instance" "this" {
   skip_final_snapshot          = false
   final_snapshot_identifier    = "${var.name}-final"
   auto_minor_version_upgrade   = true
-  performance_insights_enabled = true
+  performance_insights_enabled = false # not supported on db.t4g.micro; enable on larger classes
 }

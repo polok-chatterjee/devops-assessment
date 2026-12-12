@@ -324,7 +324,8 @@ Westrum, R. (2004) 'A typology of organisational cultures', *Quality and Safety 
 # Appendix C: Git history (generated demonstration)
 
 ```
-* 12bc006 (HEAD -> main, tag: v1.0.0) docs: add deployment and git workflow guides
+* 70d4cc9 (HEAD -> main, tag: v1.0.0) docs: add validation summary, compliance checklist, report source, status
+* 12bc006 docs: add deployment and git workflow guides
 *   7bfd6c0 Merge feature/infrastructure
 |\  
 | * 0c04a84 (feature/infrastructure) docs: add Mermaid diagrams and helper scripts
