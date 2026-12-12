@@ -1,0 +1,24 @@
+flowchart TB
+  U[Users] -->|HTTP :80| ALB
+  subgraph VPC[VPC 10.0.0.0/16 - 2 AZs]
+    subgraph PUB[Public subnets]
+      ALB[Application Load Balancer<br/>SG: 80 from internet]
+      NAT[NAT gateway]
+    end
+    subgraph PRIV[Private subnets]
+      ECS[ECS Fargate service - app tasks x2..6<br/>SG: 8000 from ALB only]
+      RDS[(RDS PostgreSQL<br/>encrypted, backups 7d<br/>SG: 5432 from app only)]
+    end
+  end
+  ALB -->|/health checked| ECS
+  ECS --> RDS
+  ECS -->|outbound| NAT
+  ECR[(ECR)] -.->|image pull| ECS
+  SM[Secrets Manager<br/>DB credentials] -.-> ECS
+  ECS -->|awslogs JSON| CWL[CloudWatch Logs]
+  ALB --> CWM[CloudWatch metrics + alarms]
+  ECS --> CWM
+  RDS --> CWM
+  CWM --> SNS[SNS email alerts]
+  BUD[AWS Budgets] --> SNS
+  ECS -.->|/metrics scrape| PROM[Prometheus + Grafana<br/>local Compose in this project]
