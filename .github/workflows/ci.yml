@@ -44,9 +44,9 @@ jobs:
             --exit-code 1 --ignore-unfixed taskflow:${{ github.sha }}
       - name: Smoke test container
         run: |
-          docker run -d --name t -p 8000:8000 taskflow:${{ github.sha }}
+          docker run -d --name taskflow-smoke -p 8000:8000 taskflow:${{ github.sha }}
           for i in $(seq 1 15); do curl -fs localhost:8000/health && exit 0; sleep 1; done
-          docker logs t; exit 1
+          docker logs taskflow-smoke; exit 1
   # Deployment is NOT active: requires AWS account + OIDC role (see documentation/deployment.md).
   # deploy:
   #   if: startsWith(github.ref, 'refs/tags/v')
