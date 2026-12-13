@@ -1,8 +1,1 @@
-application/app.py:1:80: E501 line too long (88 > 79 characters)
-application/app.py:10:80: E501 line too long (86 > 79 characters)
-application/app.py:37:80: E501 line too long (97 > 79 characters)
-application/app.py:48:80: E501 line too long (84 > 79 characters)
-application/app.py:64:80: E501 line too long (91 > 79 characters)
-application/app.py:65:80: E501 line too long (86 > 79 characters)
-application/app.py:83:80: E501 line too long (80 > 79 characters)
-application/app.py:85:80: E501 line too long (87 > 79 characters)
+flake8 exit code: 0
