@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0 -- /home/kofi/Documents/ass/re asss/DevOps_Project_v2/devops-assessment/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/kofi/Documents/ass/re asss/DevOps_Project_v2/devops-assessment/application
+configfile: setup.cfg
+testpaths: tests
+plugins: platformdirs-4.14.10, cov-6.3.0
+collecting ... collected 8 items
+
+tests/test_integration.py::test_task_lifecycle PASSED                    [ 12%]
+tests/test_integration.py::test_missing_task PASSED                      [ 25%]
+tests/test_integration.py::test_metrics_reflect_traffic PASSED           [ 37%]
+tests/test_unit.py::test_json_formatter_outputs_valid_json PASSED        [ 50%]
+tests/test_unit.py::test_health PASSED                                   [ 62%]
+tests/test_unit.py::test_create_task_validation PASSED                   [ 75%]
+tests/test_unit.py::test_unknown_route_and_method PASSED                 [ 87%]
+tests/test_unit.py::test_request_id_propagated PASSED                    [100%]
+
+============================== 8 passed in 0.12s ===============================
