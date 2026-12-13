@@ -1,0 +1,13 @@
+{"status":"ok","version":"dev"}
+
+[{"done":false,"id":"6ae50ed8-e84c-4c08-a21b-17fd763a2787","title":"my first task"}]
+
+http_requests_total{endpoint="unmatched",method="GET",status="404"} 4.0
+http_requests_total{endpoint="/health",method="GET",status="200"} 2.0
+http_requests_total{endpoint="/api/tasks",method="POST",status="201"} 1.0
+http_requests_total{endpoint="/api/tasks",method="POST",status="400"} 1.0
+http_requests_total{endpoint="/metrics",method="GET",status="200"} 1.0
+http_requests_total{endpoint="/api/tasks",method="GET",status="200"} 1.0
+tasks_created_total 1.0
+]633;E;curl -s -i localhost:8000/nope;95c0e932-cb57-4942-b9da-e6c014030980]633;CHTTP/1.1 404 NOT FOUND
+HTTP/1.1 405 METHOD NOT ALLOWED
