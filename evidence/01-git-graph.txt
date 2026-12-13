@@ -1,0 +1,24 @@
+*   1fa461b (HEAD -> main, origin/main) Merge fix/trivy-step
+|\  
+| * 6217dea (origin/fix/trivy-step, fix/trivy-step) ci: run Trivy from pinned official image instead of unresolvable action tag
+|/  
+* c579ad1 docs: remove README
+* 7b033b6 (tag: v1.0.1) fix: gunicorn temp dir/read-only fs, single worker, RDS PI; add status and evidence dir
+* 70d4cc9 (tag: v1.0.0) docs: add validation summary, compliance checklist, report source, status
+* 12bc006 docs: add deployment and git workflow guides
+*   7bfd6c0 Merge feature/infrastructure
+|\  
+| * 0c04a84 (origin/feature/infrastructure, feature/infrastructure) docs: add Mermaid diagrams and helper scripts
+| * 6889096 feat(iac): add Terraform modules for VPC, ECS Fargate, ALB, RDS, CloudWatch, Budgets
+|/  
+*   03e2d70 Merge feature/ci-pipeline
+|\  
+| * d4ad91a (origin/feature/ci-pipeline, feature/ci-pipeline) ci: add GitHub Actions workflow with coverage gate, audit and Trivy; add integration tests
+* |   5ed4461 Merge feature/containerisation
+|\ \  
+| |/  
+|/|   
+| * b994b6f (origin/feature/containerisation, feature/containerisation) feat: add Prometheus config, SLO alerts and Grafana dashboard
+| * a96cd50 feat: add multi-stage non-root Dockerfile and Compose stack
+|/  
+* f1e1e4e feat: add TaskFlow Flask API with health, task endpoints and unit tests
